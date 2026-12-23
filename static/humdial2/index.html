@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HumDial 2 · Full-Duplex Speech Interaction Challenge</title>
+    <meta name="description" content="HumDial 2 evaluates full-duplex voice agents across dyadic interaction, multi-party selective participation, and asynchronous task coordination through controlled replay and live human interaction.">
+    <meta name="theme-color" content="#0b1b24">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="HumDial 2 · Full-Duplex Speech Interaction Challenge">
+    <meta property="og:description" content="Three complementary tracks. One mixed audio stream. Controlled replay and live human interaction.">
+    <meta property="og:image" content="assets/img/og-cover.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HumDial 2 · Full-Duplex Speech Interaction Challenge">
+    <meta name="twitter:description" content="Advancing the evaluation of full-duplex voice agents through controlled replay and live human interaction.">
+    <meta name="twitter:image" content="assets/img/og-cover.png">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <noscript>
+      <style>
+        @media (max-width: 980px) {
+          .site-header .nav-toggle { display: none; }
+          .site-header .nav-shell { flex-wrap: wrap; }
+          .site-header .primary-nav {
+            position: static;
+            flex: 1 1 100%;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px 16px;
+            padding: 10px 0 12px;
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+            opacity: 1;
+            pointer-events: auto;
+            transform: none;
+            visibility: visible;
+          }
+        }
+      </style>
+    </noscript>
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="announcement">
+      <div class="container announcement-inner">
+        <span class="announcement-dot" aria-hidden="true"></span>
+        <span>Preliminary preview · 2027 dates are proposed and subject to confirmation</span>
+      </div>
+    </div>
+
+    <header class="site-header" data-header>
+      <div class="container nav-shell">
+        <a class="brand" href="#top">
+          <img src="assets/favicon.svg" width="38" height="38" alt="">
+          <span class="brand-copy">
+            <strong>HumDial 2</strong>
+            <small>Second Edition</small>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="#overview">Overview</a>
+          <a href="#tracks">Tracks</a>
+          <a href="#evaluation">Evaluation</a>
+          <a href="#resources">Dataset</a>
+          <a href="#timeline">Timeline</a>
+          <a href="#organizers">Organizers</a>
+          <a class="nav-cta" href="#participate">
+            Launch · Jan 2027
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-mesh" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+
+        <div class="container hero-layout">
+          <div class="hero-copy" data-reveal>
+            <div class="hero-badges">
+              <span class="badge badge-primary"><span class="pulse-dot" aria-hidden="true"></span>Second Edition · Grand Challenge</span>
+              <span class="badge badge-quiet">3 tracks · Replay + live</span>
+            </div>
+
+            <h1 id="hero-title">
+              <span class="hero-name">HumDial 2</span>
+              <span class="hero-subtitle">
+                <span><em>Full-Duplex</em> Speech</span>
+                <span>Interaction Challenge</span>
+              </span>
+            </h1>
+
+            <p class="hero-lead">Building on the first HumDial challenge and its 100+ registered teams, HumDial 2 evaluates voice agents as conversations move from one-on-one turn-taking to multi-party participation and asynchronous task execution.</p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="#tracks">
+                Explore the tracks
+                <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+              </a>
+              <a class="button button-ghost" href="#timeline">
+                View timeline
+                <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+              </a>
+            </div>
+
+            <ul class="hero-facts" aria-label="Challenge at a glance">
+              <li><strong>3</strong><span>complementary tracks</span></li>
+              <li><strong>2</strong><span>evaluation settings</span></li>
+              <li><strong>1</strong><span>mixed audio stream</span></li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" data-reveal>
+            <div class="signal-card">
+              <div class="signal-topbar">
+                <span class="signal-label"><span class="live-dot" aria-hidden="true"></span>Mixed audio stream</span>
+                <span class="signal-meta">No visual input · No speaker labels</span>
+              </div>
+
+              <div class="signal-canvas">
+                <svg class="signal-svg" viewBox="0 0 520 260" role="img" aria-labelledby="signal-title signal-desc">
+                  <title id="signal-title">Continuous user and agent speech signal</title>
+                  <desc id="signal-desc">An abstract waveform showing user speech, agent speech, an interruption, and a tool action that is revised during the conversation.</desc>
+                  <defs>
+                    <linearGradient id="user-gradient" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#ffc69f"/>
+                      <stop offset="1" stop-color="#ef8a55"/>
+                    </linearGradient>
+                    <linearGradient id="agent-gradient" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#9bf4e9"/>
+                      <stop offset="1" stop-color="#48d6c5"/>
+                    </linearGradient>
+                    <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="5" result="blur"/>
+                      <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <g class="signal-grid" aria-hidden="true">
+                    <line x1="16" y1="78" x2="504" y2="78"/>
+                    <line x1="16" y1="168" x2="504" y2="168"/>
+                    <line x1="152" y1="24" x2="152" y2="232"/>
+                    <line x1="328" y1="24" x2="328" y2="232"/>
+                  </g>
+
+                  <path class="wave-user" d="M18 80 C32 80 31 62 45 62 C59 62 58 98 73 98 C88 98 87 46 104 46 C120 46 120 104 136 104 C151 104 151 68 166 68 C179 68 181 85 196 85 L224 85" fill="none" stroke="url(#user-gradient)" stroke-width="4" stroke-linecap="round" filter="url(#soft-glow)"/>
+                  <path class="wave-user-faint" d="M18 80 C32 80 31 72 45 73 C59 74 58 88 73 88 C88 88 87 60 104 60 C120 60 120 91 136 91 C151 91 151 75 166 75 C179 75 181 82 196 82 L224 82" fill="none" stroke="#ef8a55" stroke-width="1.4" stroke-linecap="round" opacity=".42"/>
+
+                  <path class="wave-agent" d="M244 166 C264 166 262 128 282 128 C300 128 298 194 318 194 C337 194 334 118 354 118 C374 118 371 190 390 190 C408 190 404 142 422 142 C438 142 439 166 458 166 L498 166" fill="none" stroke="url(#agent-gradient)" stroke-width="4" stroke-linecap="round" filter="url(#soft-glow)"/>
+                  <path class="wave-agent-faint" d="M244 166 C264 166 262 146 282 146 C300 146 298 178 318 178 C337 178 334 136 354 136 C374 136 371 174 390 174 C408 174 404 153 422 153 C438 153 439 161 458 161 L498 161" fill="none" stroke="#48d6c5" stroke-width="1.4" stroke-linecap="round" opacity=".42"/>
+
+                  <line class="interrupt-line" x1="234" y1="48" x2="234" y2="210"/>
+                  <circle cx="234" cy="80" r="5" fill="#f6f3ec"/>
+                  <circle cx="234" cy="166" r="5" fill="#48d6c5"/>
+
+                  <path class="tool-path" d="M436 166 C482 166 494 136 494 108" fill="none" stroke="#e2a44d" stroke-width="2.4" stroke-dasharray="5 7" stroke-linecap="round"/>
+                  <circle cx="494" cy="99" r="8" fill="#0b1b24" stroke="#e2a44d" stroke-width="2.4"/>
+                  <path d="M490 99h8M494 95v8" stroke="#e2a44d" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+
+                <span class="signal-chip chip-backchannel">Backchannel</span>
+                <span class="signal-chip chip-interruption">Interruption · revise</span>
+                <span class="signal-chip chip-group">Multi-party · selective</span>
+                <span class="signal-chip chip-tool">Tool action · updated</span>
+                <span class="signal-caption"><span aria-hidden="true"></span>Listening while speaking</span>
+              </div>
+
+              <div class="signal-footer">
+                <span class="track-pill track-pill-a"><i aria-hidden="true"></i>Track A · Dyadic</span>
+                <span class="track-pill track-pill-b"><i aria-hidden="true"></i>Track B · Multi-party</span>
+                <span class="track-pill track-pill-c"><i aria-hidden="true"></i>Track C · Async tasks</span>
+              </div>
+            </div>
+
+            <aside class="hero-note">
+              <span class="hero-note-label">The challenge shift</span>
+              <p>From turn-taking alone to <strong>selective participation</strong> and <strong>actions that adapt mid-conversation</strong>.</p>
+            </aside>
+          </div>
+        </div>
+
+        <a class="scroll-cue" href="#overview"><span aria-hidden="true"></span>Scroll to explore</a>
+      </section>
+
+      <section class="impact" aria-label="HumDial at a glance">
+        <div class="container">
+          <div class="impact-card" data-reveal>
+            <div class="impact-item">
+              <span class="impact-number">100+</span>
+              <span class="impact-label">registered teams at HumDial 2026</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-number">3</span>
+              <span class="impact-label">tracks spanning dyads, groups, and tasks</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-number">2</span>
+              <span class="impact-label">paired settings: replay and live interaction</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-number">~100</span>
+              <span class="impact-label">target teams across academia and industry</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section overview" id="overview" aria-labelledby="overview-title">
+        <div class="container">
+          <div class="section-intro split-intro">
+            <div data-reveal>
+              <p class="eyebrow">Why HumDial 2</p>
+              <h2 id="overview-title">Conversation does not wait for a <em>turn.</em></h2>
+            </div>
+            <div class="intro-copy" data-reveal>
+              <p class="lead">Voice agents are increasingly expected to join real conversations and carry out tasks while dialogue continues. That raises a harder question than fluent turn-taking: can an agent coordinate <strong>when to listen, when to speak, and when to act</strong>?</p>
+              <p>Existing benchmarks have explored multi-party dialogue and tool use through prerecorded or synthesized speech and interactive user simulation. They offer reproducibility, but limited insight into how real users spontaneously adapt their speech, timing, and intentions in response to an agent.</p>
+            </div>
+          </div>
+
+          <div class="principle-grid">
+            <article class="principle-card" data-reveal>
+              <span class="principle-index">01</span>
+              <div class="principle-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36"><path d="M5 18h4l3-9 4 18 4-15 3 10 2-4h6"/></svg>
+              </div>
+              <h3>Listen while speaking</h3>
+              <p>Agents receive one mixed audio stream without visual input or speaker labels. They must manage overlaps, brief acknowledgments, pauses, and interruptions in real time.</p>
+            </article>
+            <article class="principle-card" data-reveal>
+              <span class="principle-index">02</span>
+              <div class="principle-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36"><circle cx="12" cy="13" r="4"/><circle cx="25" cy="13" r="4"/><path d="M5 28c.6-4 3.2-6 7-6s6.4 2 7 6M17 28c.6-4 3.2-6 7-6s6.4 2 7 6"/></svg>
+              </div>
+              <h3>Follow the group</h3>
+              <p>An utterance directed at another person may carry information essential to the agent’s next response. Selective participation matters as much as responsiveness.</p>
+            </article>
+            <article class="principle-card" data-reveal>
+              <span class="principle-index">03</span>
+              <div class="principle-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36"><rect x="5" y="7" width="26" height="22" rx="5"/><path d="M11 15h7M11 21h13M24 14l3 3-3 3"/></svg>
+              </div>
+              <h3>Act while talking</h3>
+              <p>Users can revise requests while an operation is pending. Spoken responses and ongoing tool actions must stay consistent with the latest intent.</p>
+            </article>
+          </div>
+
+          <div class="progression-panel" data-reveal>
+            <div class="progression-heading">
+              <p class="eyebrow">Progressive interaction settings</p>
+              <p>Each track adds another layer of coordination.</p>
+            </div>
+            <ol class="progression-rail">
+              <li class="progression-node node-a">
+                <span class="node-tag">Track A</span>
+                <strong>Single user</strong>
+                <small>Turn-taking, barge-in, backchannels</small>
+              </li>
+              <li class="progression-node node-b">
+                <span class="node-tag">Track B</span>
+                <strong>Multiple users</strong>
+                <small>Addressee detection, shared context</small>
+              </li>
+              <li class="progression-node node-c">
+                <span class="node-tag">Track C</span>
+                <strong>Users + tools</strong>
+                <small>Async execution, revision, cancellation</small>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="section tracks" id="tracks" aria-labelledby="tracks-title">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="eyebrow">Challenge tracks</p>
+            <h2 id="tracks-title">Three tracks. One continuous <em>challenge.</em></h2>
+            <p class="section-lead">Across all three tracks, agents receive a single audio stream without visual input or speaker labels. Each track is evaluated and ranked independently.</p>
+          </div>
+
+          <div class="track-grid">
+            <article class="track-card track-a" data-reveal>
+              <div class="track-card-head">
+                <div>
+                  <span class="track-kicker">Track A</span>
+                  <h3>Dyadic Full-Duplex</h3>
+                </div>
+                <span class="track-scope">1 user + agent</span>
+              </div>
+              <p class="track-desc">How naturally does an agent manage turn-taking with a single user—distinguishing brief acknowledgments from genuine interruptions and waiting through pauses?</p>
+
+              <div class="track-visual track-visual-a" aria-hidden="true">
+                <div class="mini-lane">
+                  <span class="mini-label">User</span>
+                  <svg viewBox="0 0 300 34"><path d="M4 17c8 0 7-9 15-9s8 18 16 18 8-22 16-22 8 24 16 24 8-15 16-15 8 10 16 10 8-16 16-16 9 18 17 18 9-11 17-11 9 14 18 14h13"/></svg>
+                  <span class="mini-event">Backchannel</span>
+                </div>
+                <div class="mini-lane">
+                  <span class="mini-label">Agent</span>
+                  <svg viewBox="0 0 300 34"><path d="M4 17h76c8 0 8-12 16-12s8 24 16 24 8-18 16-18 8 12 16 12 8-7 16-7 8 11 16 11h12"/></svg>
+                  <span class="mini-event">Stop &amp; revise</span>
+                </div>
+              </div>
+
+              <div class="trace-list">
+                <div class="trace-item">
+                  <span class="speaker speaker-user">User</span>
+                  <div><p>“Mm-hmm.”</p><small>Backchannel → agent continues speaking</small></div>
+                </div>
+                <div class="trace-item">
+                  <span class="speaker speaker-user">User</span>
+                  <div><p>“Somewhere quieter.”</p><small>Interruption → stop and revise the reply</small></div>
+                </div>
+                <div class="trace-item">
+                  <span class="speaker speaker-agent">Agent</span>
+                  <div><p>“How about a quieter café?”</p><small>Revised response incorporates new information</small></div>
+                </div>
+              </div>
+
+              <p class="trace-note">Within-turn pause → wait for the user</p>
+
+              <div class="criteria">
+                <h4>Key evaluation criteria</h4>
+                <ul>
+                  <li>Interruption &amp; backchannel handling</li>
+                  <li>Takeover rate &amp; response latency</li>
+                  <li>Use of new information after interruption</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="track-card track-b" data-reveal>
+              <div class="track-card-head">
+                <div>
+                  <span class="track-kicker">Track B</span>
+                  <h3>Multi-Party Selective Participation</h3>
+                </div>
+                <span class="track-scope">Multiple users + agent</span>
+              </div>
+              <p class="track-desc">How effectively does an agent join a multi-speaker conversation—recognizing when it is addressed, following side exchanges, and integrating information across speakers?</p>
+
+              <div class="track-visual track-visual-b" aria-hidden="true">
+                <svg viewBox="0 0 320 94">
+                  <circle cx="72" cy="28" r="17"/>
+                  <circle cx="174" cy="28" r="17"/>
+                  <circle cx="258" cy="66" r="19" class="node-highlight"/>
+                  <path d="M90 28h66" class="side-link"/>
+                  <path d="M185 45c12 20 34 24 56 21" class="request-link"/>
+                  <text x="72" y="32">M</text>
+                  <text x="174" y="32">L</text>
+                  <text x="258" y="71">A</text>
+                  <text x="116" y="20" class="mini-caption">side conversation</text>
+                  <text x="208" y="24" class="mini-caption">direct request</text>
+                </svg>
+              </div>
+
+              <div class="trace-list">
+                <div class="trace-item">
+                  <span class="speaker speaker-group">Maya · Leo</span>
+                  <div><p>“Let’s sit outside at 6 p.m.”<br>“Could we do 7 p.m. instead?”</p><small>Side conversation → agent listens silently</small></div>
+                </div>
+                <div class="trace-item">
+                  <span class="speaker speaker-group">Maya → Agent</span>
+                  <div><p>“Can you suggest a place?”</p><small>Direct request → agent responds</small></div>
+                </div>
+                <div class="trace-item">
+                  <span class="speaker speaker-agent">Agent</span>
+                  <div><p>“Oak Café has outdoor seating available at 7 p.m.”</p><small>Integrates both speakers’ preferences</small></div>
+                </div>
+              </div>
+
+              <p class="trace-note">The number of human participants in Track B is illustrative.</p>
+
+              <div class="criteria">
+                <h4>Key evaluation criteria</h4>
+                <ul>
+                  <li>Response precision, recall &amp; F1</li>
+                  <li>Cross-speaker information integration</li>
+                  <li>Preference changes &amp; final agreement</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="track-card track-c" data-reveal>
+              <div class="track-card-head">
+                <div>
+                  <span class="track-kicker">Track C</span>
+                  <h3>Asynchronous Task Coordination</h3>
+                </div>
+                <span class="track-scope">User + agent + tools</span>
+              </div>
+              <p class="track-desc">Can an agent keep dialogue, pending operations, and tool outcomes aligned as user intent changes—both before and after an action takes effect?</p>
+
+              <div class="track-visual track-visual-c" aria-hidden="true">
+                <svg viewBox="0 0 320 94">
+                  <path d="M34 47h252" class="task-rail"/>
+                  <g class="task-node"><circle cx="48" cy="47" r="12"/><text x="48" y="51">1</text></g>
+                  <g class="task-node"><circle cx="122" cy="47" r="12"/><text x="122" y="51">2</text></g>
+                  <g class="task-node task-node-alert"><circle cx="196" cy="47" r="12"/><text x="196" y="51">!</text></g>
+                  <g class="task-node task-node-done"><circle cx="270" cy="47" r="12"/><path d="M264.5 47.5l3.5 3.5 7-8" class="task-check"/></g>
+                  <text x="48" y="78">Request</text>
+                  <text x="122" y="78">In progress</text>
+                  <text x="196" y="78">Revise</text>
+                  <text x="270" y="78">Verify</text>
+                </svg>
+              </div>
+
+              <div class="trace-list">
+                <div class="trace-item">
+                  <span class="speaker speaker-user">User</span>
+                  <div><p>“Book a table for four.”</p><small>Agent requests a table for four</small></div>
+                </div>
+                <div class="trace-item">
+                  <span class="speaker speaker-tool">Tool</span>
+                  <div><p>Booking in progress…</p><small>Agent continues the dialogue</small></div>
+                </div>
+                <div class="trace-item trace-item-highlight">
+                  <span class="speaker speaker-user">User</span>
+                  <div><p>“Make it six!”</p><small>Agent cancels the pending request</small></div>
+                </div>
+                <div class="trace-item">
+                  <span class="speaker speaker-agent">Agent</span>
+                  <div><p>Requests a table for six → verified</p><small>“Your table for six is confirmed.”</small></div>
+                </div>
+              </div>
+
+              <p class="trace-note">Synchronized interaction and execution logs capture every state change, including replies that acknowledge a revision while an outdated action continues.</p>
+
+              <div class="criteria">
+                <h4>Key evaluation criteria</h4>
+                <ul>
+                  <li>Task success &amp; response–action consistency</li>
+                  <li>Revision &amp; cancellation accuracy</li>
+                  <li>Adaptation latency</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <a class="track-footnote" href="#evaluation" data-reveal>
+            <span class="track-footnote-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>
+            </span>
+            <span><strong>A trial succeeds only when every required condition is met.</strong> See how controlled replay and live sessions fit together.</span>
+            <svg class="track-footnote-arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="section evaluation" id="evaluation" aria-labelledby="evaluation-title">
+        <div class="evaluation-glow" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-heading section-heading-light" data-reveal>
+            <p class="eyebrow">Evaluation</p>
+            <h2 id="evaluation-title">Designed to measure what happens <em>next.</em></h2>
+            <p class="section-lead">HumDial 2 pairs controlled replay with live human interaction. Matched scenarios test the same goals under two conditions, revealing how well an agent generalizes to spontaneous behavior.</p>
+          </div>
+
+          <div class="protocol-grid">
+            <article class="protocol-card protocol-replay" data-reveal>
+              <div class="protocol-head">
+                <span class="protocol-icon" aria-hidden="true">
+                  <svg viewBox="0 0 28 28"><path d="M4 14h4l3-8 4 16 3-11 2 5h4"/><path d="M22 5v6M19 8h6" class="accent-stroke"/></svg>
+                </span>
+                <div>
+                  <span class="protocol-kicker">Condition 01</span>
+                  <h3>Controlled replay</h3>
+                </div>
+              </div>
+              <p>Predefined events are introduced at specific stages of dialogue or task execution, producing reproducible tests of behavior, timing, and state.</p>
+              <ul class="protocol-list">
+                <li>Matched scenarios with shared conversational goals</li>
+                <li>Injected interruptions, side turns, and request revisions</li>
+                <li>Repeatable comparison across systems</li>
+              </ul>
+              <div class="replay-strip" aria-hidden="true">
+                <span>Start</span><i></i><span>Event</span><i></i><span>Event</span><i></i><span>Outcome</span>
+              </div>
+            </article>
+
+            <div class="protocol-bridge" aria-hidden="true">
+              <span>Matched goals</span>
+              <svg viewBox="0 0 36 20"><path d="M2 10h32M27 5l5 5-5 5"/></svg>
+            </div>
+
+            <article class="protocol-card protocol-live" data-reveal>
+              <div class="protocol-head">
+                <span class="protocol-icon" aria-hidden="true">
+                  <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="4"/><path d="M7 7a10 10 0 0 0 0 14M21 7a10 10 0 0 1 0 14M3.5 3.5a15 15 0 0 0 0 21M24.5 3.5a15 15 0 0 1 0 21"/></svg>
+                </span>
+                <div>
+                  <span class="protocol-kicker">Condition 02</span>
+                  <h3>Live interaction</h3>
+                </div>
+              </div>
+              <p>Human participants respond to the agent’s behavior in real time, adjusting wording, timing, and intent without following a fixed script.</p>
+              <ul class="protocol-list">
+                <li>Spontaneous speech, pauses, and conversational timing</li>
+                <li>Intent revisions shaped by the agent’s replies</li>
+                <li>Tests of generalization beyond replay</li>
+              </ul>
+              <div class="live-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </article>
+          </div>
+
+          <div class="scoring-grid">
+            <article class="scoring-card" data-reveal>
+              <span class="scoring-index">01</span>
+              <h3>Trial outcome</h3>
+              <p>A trial succeeds only when all required behavioral, semantic, and temporal criteria are satisfied.</p>
+            </article>
+            <article class="scoring-card" data-reveal>
+              <span class="scoring-index">02</span>
+              <h3>Track ranking</h3>
+              <p>Each track is ranked independently by the equally weighted average of scenario-level success rates across hidden replay and live interaction.</p>
+            </article>
+            <article class="scoring-card" data-reveal>
+              <span class="scoring-index">03</span>
+              <h3>Separate reporting</h3>
+              <p>Detailed metrics and performance differences between the replay and live settings are reported separately.</p>
+            </article>
+          </div>
+
+          <div class="quality-panel" data-reveal>
+            <div class="quality-copy">
+              <span class="quality-label">Automated measurement + independent human assessment</span>
+              <h3>Quality control built into live evaluation</h3>
+              <p>Pilot sessions guide staffing and scheduling. Scenario types are balanced across systems, and disputed decisions are checked against synchronized audio and tool logs. Minimum trial counts, timing tolerances, borderline examples, and retest rules will be published at registration.</p>
+            </div>
+            <ul class="quality-chips" aria-label="Quality control measures">
+              <li>Pilot-calibrated sessions</li>
+              <li>Rater calibration</li>
+              <li>Two independent raters</li>
+              <li>Team identifiers masked</li>
+              <li>Third-rater adjudication</li>
+              <li>Inter-rater agreement reported</li>
+              <li>Audio &amp; tool-log cross-checks</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section resources" id="resources" aria-labelledby="resources-title">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="eyebrow">Dataset &amp; baseline</p>
+            <h2 id="resources-title">An open benchmark, a <em>runnable starting line.</em></h2>
+            <p class="section-lead">Building on the data-collection experience of HumDial-FDBench, HumDial 2 will release annotated data, a planned open-source baseline, and a starter kit for every track.</p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="bento-card bento-dataset" data-reveal>
+              <div class="bento-topline">
+                <span class="bento-index">01</span>
+                <span class="status-tag">Planned release</span>
+              </div>
+              <h3>Natural, goal-oriented interactions</h3>
+              <p>Participants receive scenario descriptions and conversational objectives, then choose their own wording, timing, and interaction strategies. Separate audio channels are recorded with consent for accurate annotation, while agents receive <strong>one mixed audio stream</strong>.</p>
+              <div class="split-bar" role="img" aria-label="Dataset splits: train, development, public test, and hidden evaluation">
+                <span class="split-train">Train</span>
+                <span class="split-dev">Dev</span>
+                <span class="split-public">Public test</span>
+                <span class="split-hidden">Hidden evaluation</span>
+              </div>
+              <p class="bento-note">Annotated public test inputs carry hidden labels. A separate hidden set includes both recorded interactions and live scenarios. Speakers and scenario templates are disjoint across splits.</p>
+            </article>
+
+            <article class="bento-card bento-annotations" data-reveal>
+              <div class="bento-topline">
+                <span class="bento-index">02</span>
+                <span class="status-tag">Track-aware</span>
+              </div>
+              <h3>Annotations for behavior and task state</h3>
+              <div class="annotation-list">
+                <div class="annotation-row">
+                  <span class="annotation-tag tag-a">A</span>
+                  <p>Turn boundaries, interruptions, backchannels, pauses, and user corrections.</p>
+                </div>
+                <div class="annotation-row">
+                  <span class="annotation-tag tag-b">B</span>
+                  <p>Speaker identities, intended addressees, and information shared across speakers.</p>
+                </div>
+                <div class="annotation-row">
+                  <span class="annotation-tag tag-c">C</span>
+                  <p>Time-aligned requests, intent revisions, tool calls, execution states, and outcomes.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="bento-card bento-baseline" data-reveal>
+              <div class="bento-topline">
+                <span class="bento-index">03</span>
+                <span class="status-tag status-tag-light">Planned baseline</span>
+              </div>
+              <h3>Unified streaming reference system</h3>
+              <p>An open-source baseline will combine real-time full-duplex speech interaction with reasoning, task planning, and tool use.</p>
+              <div class="baseline-stack" aria-label="Baseline architecture">
+                <div class="stack-node">
+                  <span>Gander</span>
+                  <small>Real-time full-duplex speech interaction</small>
+                </div>
+                <span class="stack-plus" aria-hidden="true">+</span>
+                <div class="stack-node">
+                  <span>Qwen4-35B-A3B</span>
+                  <small>Reasoning · task planning · tool use</small>
+                </div>
+                <span class="stack-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+                </span>
+                <div class="stack-output">Unified streaming interface · Tracks A, B, C</div>
+              </div>
+              <p class="bento-note bento-note-light">Track C will include synchronous and asynchronous execution configurations to study how task coordination affects interaction quality and completion.</p>
+            </article>
+
+            <article class="bento-card bento-kit" data-reveal>
+              <div class="bento-topline">
+                <span class="bento-index">04</span>
+                <span class="status-tag">Starter kit</span>
+              </div>
+              <h3>Everything needed to reproduce a run</h3>
+              <ul class="kit-list">
+                <li>Runnable inference code</li>
+                <li>Streaming audio client</li>
+                <li>Simulated tools</li>
+                <li>Annotated examples</li>
+                <li>Evaluation scripts</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section timeline" id="timeline" aria-labelledby="timeline-title">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="eyebrow">Timeline</p>
+            <h2 id="timeline-title">Challenge <em>timeline.</em></h2>
+            <p class="section-lead">From launch and data release to hidden evaluation and final results, every milestone is designed to keep evaluation reproducible and transparent.</p>
+          </div>
+
+          <div class="timeline-legend" data-reveal>
+            <span><i class="legend-dot proposed" aria-hidden="true"></i>Proposed challenge dates · January–April</span>
+            <span><i class="legend-dot may" aria-hidden="true"></i>May milestones · Subject to confirmation</span>
+            <span><i class="legend-clock" aria-hidden="true"></i>All deadlines 23:59 AoE</span>
+          </div>
+
+          <ol class="timeline-flow">
+            <li class="timeline-month" data-reveal>
+              <div class="timeline-month-head">
+                <span class="month-step">Phase 01</span>
+                <h3 class="month-name">January</h3>
+                <p class="month-phase">2027 · Launch &amp; data</p>
+              </div>
+              <div class="month-events">
+                <article class="timeline-event event-major">
+                  <div class="event-date"><time datetime="2027-01-18">Jan 18</time></div>
+                  <div class="event-body">
+                    <h4>HumDial 2 launches</h4>
+                    <p>Team registration opens along with rules, data specifications, and sample interfaces.</p>
+                  </div>
+                </article>
+                <article class="timeline-event">
+                  <div class="event-date"><time datetime="2027-01-25">Jan 25</time></div>
+                  <div class="event-body">
+                    <h4>Training &amp; development sets</h4>
+                    <p>Annotated training and development data are released.</p>
+                  </div>
+                </article>
+              </div>
+            </li>
+
+            <li class="timeline-month" data-reveal>
+              <div class="timeline-month-head">
+                <span class="month-step">Phase 02</span>
+                <h3 class="month-name">February</h3>
+                <p class="month-phase">2027 · Baseline &amp; public test</p>
+              </div>
+              <div class="month-events">
+                <article class="timeline-event">
+                  <div class="event-date"><time datetime="2027-02-01">Feb 1</time></div>
+                  <div class="event-body">
+                    <h4>Baseline &amp; starter kit</h4>
+                    <p>Reference system, audio client, simulated tools, and evaluation scripts are released.</p>
+                  </div>
+                </article>
+                <article class="timeline-event">
+                  <div class="event-date"><time datetime="2027-02-22">Feb 22</time></div>
+                  <div class="event-body">
+                    <h4>Public test set</h4>
+                    <p>Unlabeled test inputs are released for development and self-evaluation.</p>
+                  </div>
+                </article>
+                <article class="timeline-event">
+                  <div class="event-date"><time datetime="2027-02-26">Feb 26</time></div>
+                  <div class="event-body">
+                    <h4>Public leaderboard opens</h4>
+                    <p>Teams can compare submissions on the public test set.</p>
+                  </div>
+                </article>
+              </div>
+            </li>
+
+            <li class="timeline-month" data-reveal>
+              <div class="timeline-month-head">
+                <span class="month-step">Phase 03</span>
+                <h3 class="month-name">March</h3>
+                <p class="month-phase">2027 · Submission &amp; evaluation</p>
+              </div>
+              <div class="month-events">
+                <article class="timeline-event">
+                  <div class="event-date"><time datetime="2027-03-12">Mar 12</time></div>
+                  <div class="event-body">
+                    <h4>Public leaderboard closes</h4>
+                    <p>Public leaderboard submissions close.</p>
+                  </div>
+                </article>
+                <article class="timeline-event event-major">
+                  <div class="event-date"><time datetime="2027-03-15">Mar 15</time></div>
+                  <div class="event-body">
+                    <h4>Final system submission</h4>
+                    <p>Runnable agents and setup instructions are due for each selected track.</p>
+                  </div>
+                </article>
+                <article class="timeline-event">
+                  <div class="event-date"><time datetime="2027-03-16">Mar 16–31</time></div>
+                  <div class="event-body">
+                    <h4>Hidden replay &amp; live evaluation</h4>
+                    <p>Organizers evaluate all entries on hidden replay and held-out live sessions.</p>
+                  </div>
+                </article>
+              </div>
+            </li>
+
+            <li class="timeline-month" data-reveal>
+              <div class="timeline-month-head">
+                <span class="month-step">Phase 04</span>
+                <h3 class="month-name">April</h3>
+                <p class="month-phase">2027 · Rankings &amp; papers</p>
+              </div>
+              <div class="month-events">
+                <article class="timeline-event event-major">
+                  <div class="event-date"><time datetime="2027-04-06">Apr 6</time></div>
+                  <div class="event-body">
+                    <h4>Final rankings published</h4>
+                    <p>Rankings are published for each track.</p>
+                  </div>
+                </article>
+                <article class="timeline-event">
+                  <div class="event-date"><time datetime="2027-04-16">Apr 16</time></div>
+                  <div class="event-body">
+                    <h4>Challenge paper deadline</h4>
+                    <p>Teams may submit a paper of up to six pages. Publication plans will be announced separately.</p>
+                  </div>
+                </article>
+              </div>
+            </li>
+
+            <li class="timeline-month month-may" data-reveal>
+              <div class="timeline-month-head">
+                <span class="month-step">Phase 05</span>
+                <h3 class="month-name">May</h3>
+                <p class="month-phase">2027 · Results &amp; publication</p>
+              </div>
+              <div class="month-events">
+                <article class="timeline-event event-major">
+                  <div class="event-date"><time datetime="2027-05-07">May 7</time></div>
+                  <div class="event-body">
+                    <h4>Results &amp; technical report</h4>
+                    <p>Final results and the technical report are due.</p>
+                  </div>
+                </article>
+                <article class="timeline-event">
+                  <div class="event-date"><time datetime="2027-05-12">May 12</time></div>
+                  <div class="event-body">
+                    <h4>Paper acceptance notification</h4>
+                    <p>Paper acceptance notifications are sent.</p>
+                  </div>
+                </article>
+                <article class="timeline-event">
+                  <div class="event-date"><time datetime="2027-05-20">May 20</time></div>
+                  <div class="event-body">
+                    <h4>Camera-ready papers</h4>
+                    <p>Camera-ready papers are due.</p>
+                  </div>
+                </article>
+                <article class="timeline-event">
+                  <div class="event-date"><time datetime="2027-05-31">May 31</time></div>
+                  <div class="event-body">
+                    <h4>Author registration deadline</h4>
+                    <p>Author registration closes.</p>
+                  </div>
+                </article>
+              </div>
+            </li>
+          </ol>
+
+          <p class="timeline-note" data-reveal><strong>Note:</strong> All dates are proposed and subject to confirmation. All proposed deadlines are 23:59 Anywhere on Earth (AoE).</p>
+        </div>
+      </section>
+
+      <section class="section organizers" id="organizers" aria-labelledby="organizers-title">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="eyebrow">Organizing committee</p>
+            <h2 id="organizers-title">A shared benchmark, built <em>together.</em></h2>
+            <p class="section-lead">The organizing committee spans speech processing, conversational AI, audio understanding, data annotation, and evaluation across academia and industry.</p>
+          </div>
+
+          <ul class="organizer-list" data-reveal>
+            <li><strong>Liumeng Xue</strong>, Assistant Professor, Nanjing University</li>
+            <li><strong>Lei Xie</strong>, Professor, Northwestern Polytechnical University</li>
+            <li><strong>Xie Chen</strong>, Associate Professor, Shanghai Jiao Tong University</li>
+            <li><strong>Bengu Wu</strong>, CTO, Yutuzhineng</li>
+            <li><strong>Chen Chen</strong>, Senior Research Scientist, NVIDIA</li>
+            <li><strong>Eng-Siong Chng</strong>, Professor, Nanyang Technological University</li>
+            <li><strong>Baotian Hu</strong>, Professor, Harbin Institute of Technology, Shenzhen</li>
+            <li><strong>Haizhou Li</strong>, Dean, School of Artificial Intelligence, CUHK-Shenzhen</li>
+          </ul>
+
+          <div class="committee-panel" data-reveal>
+            <div class="committee-head">
+              <div>
+                <p class="eyebrow">Proposed scientific committee</p>
+                <h3>Independent advice across tracks</h3>
+              </div>
+              <p class="committee-note">Invited candidates; membership requires consent and conflict-of-interest checks.</p>
+            </div>
+            <div class="committee-grid">
+              <div class="committee-member"><strong>Minjie Cai</strong><span>Hunan University</span><em>A · B</em></div>
+              <div class="committee-member"><strong>Fei Chao</strong><span>Xiamen University</span><em>B</em></div>
+              <div class="committee-member"><strong>Haolan Chen</strong><span>Tencent</span><em>C</em></div>
+              <div class="committee-member"><strong>David Harwath</strong><span>UT Austin</span><em>B</em></div>
+              <div class="committee-member"><strong>Koji Inoue</strong><span>Kyoto University</span><em>A</em></div>
+              <div class="committee-member"><strong>Hung-yi Lee</strong><span>National Taiwan University</span><em>A · B · C</em></div>
+              <div class="committee-member"><strong>Hongsheng Li</strong><span>CUHK</span><em>B</em></div>
+              <div class="committee-member"><strong>Xiaojuan Ma</strong><span>HKUST</span><em>A</em></div>
+              <div class="committee-member"><strong>Karthik Narasimhan</strong><span>Princeton University / Sierra</span><em>C</em></div>
+              <div class="committee-member"><strong>Jing Shao</strong><span>Shanghai AI Laboratory</span><em>B · C</em></div>
+              <div class="committee-member"><strong>Gabriel Skantze</strong><span>KTH Royal Institute of Technology</span><em>A · B</em></div>
+              <div class="committee-member"><strong>Yu Tsao</strong><span>Academia Sinica</span><em>A</em></div>
+              <div class="committee-member"><strong>Derek F. Wong</strong><span>University of Macau</span><em>C</em></div>
+              <div class="committee-member"><strong>An-Zi Yen</strong><span>NYCU</span><em>B</em></div>
+              <div class="committee-member"><strong>Chao Zhang</strong><span>Tsinghua University</span><em>A · C</em></div>
+              <div class="committee-member"><strong>Zilong Zheng</strong><span>BIGAI</span><em>A</em></div>
+            </div>
+          </div>
+
+          <div class="coi-note" data-reveal>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 4.8 3.2 8.3 8 10 4.8-1.7 8-5.2 8-10V6l-8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+            <p><strong>Organization &amp; conflicts of interest.</strong> Organizers oversee data collection, annotation, the baseline, the evaluation service, peer review, and results reporting. Organizers will not compete, and reviewers will recuse themselves from submissions involving a conflict of interest.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="participate" id="participate" aria-labelledby="participate-title">
+        <div class="participate-glow" aria-hidden="true"></div>
+        <div class="container participate-layout">
+          <div class="participate-copy" data-reveal>
+            <p class="eyebrow">Join the challenge</p>
+            <h2 id="participate-title">The next conversation starts <em>here.</em></h2>
+            <p>HumDial 2 launches on <strong>January 18, 2027</strong>. Registration links, official rules, data specifications, sample interfaces, and submission details will be published here at launch.</p>
+            <div class="participate-actions">
+              <a class="button button-primary" href="mailto:lxie@nwpu.edu.cn,lmxue@nju.edu.cn">
+                Contact the organizers
+                <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12v9H3V5Zm0 .5 6 4.5 6-4.5"/></svg>
+              </a>
+              <a class="button button-ghost" href="#timeline">
+                Review the timeline
+                <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="status-board" data-reveal>
+            <div class="status-board-head">
+              <span>Program status</span>
+              <span class="status-live"><i aria-hidden="true"></i>Preliminary</span>
+            </div>
+            <dl class="status-list">
+              <div>
+                <dt>Launch</dt>
+                <dd>January 18, 2027</dd>
+              </div>
+              <div>
+                <dt>Tracks</dt>
+                <dd>A · B · C</dd>
+              </div>
+              <div>
+                <dt>Evaluation</dt>
+                <dd>Hidden replay + live sessions</dd>
+              </div>
+              <div>
+                <dt>Awards</dt>
+                <dd>Results, team presentations, open discussion, and track winners are planned, subject to confirmation. No sponsorship or cash prizes are confirmed.</dd>
+              </div>
+              <div>
+                <dt>Expected outcomes</dt>
+                <dd>Open benchmark, baseline, evaluation scripts, per-track leaderboards, and an overview paper on replay versus live performance.</dd>
+              </div>
+            </dl>
+            <p class="status-disclaimer">This preliminary website presents the planned second edition. Dates, rules, baseline details, and committee membership remain subject to confirmation.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-layout">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <img src="assets/favicon.svg" width="36" height="36" alt="">
+            <span class="brand-copy">
+              <strong>HumDial 2</strong>
+              <small>Second Edition</small>
+            </span>
+          </a>
+          <p>Full-Duplex Speech Interaction Challenge</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#overview">Overview</a>
+          <a href="#tracks">Tracks</a>
+          <a href="#evaluation">Evaluation</a>
+          <a href="#timeline">Timeline</a>
+          <a href="#organizers">Organizers</a>
+        </nav>
+        <div class="footer-links">
+          <a href="https://aslp-lab.github.io/HumDial-Challenge/" target="_blank" rel="noopener">HumDial 2026 ↗</a>
+          <a href="https://github.com/ASLP-lab/Hum-Dial" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>HumDial 2 Organizing Committee · Preliminary preview</p>
+        <p>Built for the HumDial 2 Challenge</p>
+      </div>
+    </footer>
+
+    <script src="assets/js/site.js" defer></script>
+  </body>
+</html>
