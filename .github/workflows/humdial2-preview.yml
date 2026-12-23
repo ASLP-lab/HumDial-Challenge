@@ -1,0 +1,32 @@
+name: Deploy HumDial 2 Preview
+
+on:
+  push:
+    branches:
+      - second-edition
+    paths:
+      - 'static/humdial2/**'
+      - '.github/workflows/humdial2-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-22.04
+    concurrency:
+      group: humdial2-preview-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Publish HumDial 2 page under gh-pages/humdial2
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./static/humdial2
+          destination_dir: humdial2
+          full_commit_message: "deploy: HumDial 2 preview ${{ github.sha }}"
